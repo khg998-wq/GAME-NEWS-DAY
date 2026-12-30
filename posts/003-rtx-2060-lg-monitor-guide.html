@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTX 2060 게이밍 모니터 추천: LG 울트라기어 27인치(FHD) vs 32인치(QHD) 비교 · Game News Day (GND)</title>
+  <meta name="description" content="RTX 2060(VRAM 6GB) 사용자를 위한 LG 울트라기어 게이밍 모니터 구매 가이드. 27인치 FHD 144Hz와 32인치 QHD 180~200Hz 모델 6종의 스펙·2026년 12월 다나와 기준 가격, 중고 구매 체크리스트, DP 케이블 연결 팁까지 정리했습니다." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #171d2a;
+      --border: #222b3a;
+      --text: #e7ebf3;
+      --muted: #93a0b5;
+      --accent: #8b6bff;
+      --accent-2: #2fd4ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(139, 107, 255, 0.18), transparent 60%),
+        radial-gradient(700px 360px at 95% 0%, rgba(47, 212, 255, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: -0.01em; }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .brand .dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px;
+      background: rgba(19, 24, 34, 0.7);
+    }
+    .back:hover { color: var(--text); text-decoration: none; border-color: #33405a; }
+    article {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 30px;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(139, 107, 255, 0.16); color: #c9bbff;
+      border: 1px solid rgba(139, 107, 255, 0.35); font-size: 12px; font-weight: 600;
+    }
+    h1 { font-size: clamp(25px, 5vw, 35px); line-height: 1.32; letter-spacing: -0.02em; margin: 0 0 22px; }
+    h2 {
+      font-size: clamp(20px, 3.6vw, 24px); line-height: 1.4; letter-spacing: -0.015em;
+      margin: 40px 0 6px; padding-top: 26px; border-top: 1px solid var(--border);
+      scroll-margin-top: 18px;
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; margin-top: 30px; }
+    h2 .no { color: var(--accent-2); margin-right: 8px; font-weight: 700; }
+    h3 { font-size: 16px; margin: 22px 0 8px; color: #eef2fa; letter-spacing: -0.01em; }
+    p { margin: 0 0 16px; color: #d5dce9; }
+    ul, ol { margin: 0 0 18px; padding-left: 20px; color: #d5dce9; }
+    li { margin-bottom: 8px; }
+    li strong { color: #ffffff; }
+    .lead { font-size: 17px; color: #dfe6f3; }
+    .note {
+      border-left: 3px solid var(--accent);
+      background: rgba(139, 107, 255, 0.08);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px; margin: 22px 0; color: #cfd6e6; font-size: 15px;
+    }
+    .note p:last-child { margin-bottom: 0; }
+    .note.answer { border-left-color: var(--accent-2); background: rgba(47, 212, 255, 0.07); }
+    .toc {
+      border: 1px solid rgba(47, 212, 255, 0.22);
+      background: rgba(47, 212, 255, 0.05);
+      border-radius: 14px;
+      padding: 14px 20px 10px;
+      margin: 22px 0 6px;
+    }
+    .toc-title { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent-2); margin: 0 0 8px; text-transform: uppercase; }
+    .toc ol { margin: 0; padding-left: 20px; font-size: 15px; }
+    .toc li { margin-bottom: 4px; }
+    .toc a { color: #dfe6f3; }
+    .toc a:hover { color: var(--accent-2); }
+    .pick {
+      display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.02em; vertical-align: middle;
+      background: rgba(47, 212, 255, 0.14); color: #8ad9ef; border: 1px solid rgba(47, 212, 255, 0.35);
+      white-space: nowrap;
+    }
+    .pick.warn { background: rgba(255, 176, 77, 0.12); color: #ffc27a; border-color: rgba(255, 176, 77, 0.35); }
+    .table-scroll { overflow-x: auto; margin: 18px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+    td:first-child { font-weight: 700; color: #ffffff; white-space: nowrap; }
+    td.price { white-space: nowrap; color: #eef2fa; font-weight: 600; }
+    .src { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+    .src a { color: #8ad9ef; }
+    .sources { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: #c4cddd; }
+    .sources h3 { margin-top: 0; }
+    .sources ol { margin: 0; padding-left: 20px; }
+    .sources li { margin-bottom: 8px; word-break: break-all; }
+    footer { margin-top: 28px; text-align: center; font-size: 13px; color: #6f7c92; }
+    @media (max-width: 520px) {
+      article { padding: 26px 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQ6FTTKWQQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-RQ6FTTKWQQ');
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../index.html">
+        <span class="dot">🎮</span>
+        <span>Game News Day (GND)<small>게임 소식 &amp; 할인 노트</small></span>
+      </a>
+      <a class="back" href="../index.html">← 첫 페이지로</a>
+    </div>
+
+    <article>
+      <div class="meta">
+        <span class="tag">구매 가이드</span>
+        <span>2026. 12. 30.</span>
+      </div>
+      <h1>RTX 2060 게이밍 모니터 추천: LG 울트라기어 27인치(FHD) vs 32인치(QHD) 비교</h1>
+
+      <p class="lead">GeForce RTX 2060을 아직 현역으로 쓰고 있다면, 모니터는 <strong>그래픽카드 성능을 낭비하지 않는 해상도</strong>로 고르는 게 핵심입니다. 이 글에서는 2026년 12월 기준 LG 울트라기어 게이밍 모니터 6종(27·24인치 FHD 3종, 32인치 QHD 3종)의 스펙과 가격을 한눈에 비교하고, 중고 구매 시 체크리스트와 연결 팁까지 정리합니다.</p>
+
+      <nav class="toc" aria-label="목차">
+        <div class="toc-title">목차</div>
+        <ol>
+          <li><a href="#s1">RTX 2060의 2026년 현 위치와 모니터 선택 기준</a></li>
+          <li><a href="#s2">한눈에 비교: LG 울트라기어 6종</a></li>
+          <li><a href="#s3">27·24인치 FHD 추천 포인트</a></li>
+          <li><a href="#s4">32인치 QHD 추천 포인트 (평면 IPS vs 커브드 VA)</a></li>
+          <li><a href="#s5">중고(당근마켓 등) 구매 체크리스트</a></li>
+          <li><a href="#s6">연결 팁: G-Sync 호환은 DP(DisplayPort) 케이블로</a></li>
+          <li><a href="#s7">정리: 결국 무엇을 사야 할까</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1"><span class="no">01</span>RTX 2060의 2026년 현 위치와 모니터 선택 기준</h2>
+      <p>RTX 2060(VRAM 6GB)은 2026년 기준으로 보면 <strong>‘FHD 전용 보급형’</strong> 그래픽카드로 정리할 수 있습니다. 최신 대작을 고해상도로 돌리는 용도보다는, 국민 게임들을 부드러운 프레임으로 즐기는 데 강점이 있습니다.</p>
+      <ul>
+        <li><strong>롤(LoL)·발로란트·오버워치 2·FC온라인</strong> 같은 인기 게임을 <strong>FHD 144Hz 전후</strong>로 돌리기에 적합한 수준입니다.</li>
+        <li><strong>배틀그라운드</strong>는 ‘국민옵션’ 정도로 설정을 타협하면 FHD에서 쾌적하게 즐길 수 있습니다.</li>
+        <li><strong>QHD(2560×1440)</strong>는 FHD(1920×1080)보다 픽셀이 약 1.8배 많아, 같은 화면을 그려도 그래픽카드 부담이 그만큼 커집니다. RTX 2060으로 QHD 고사양 게임은 옵션을 꽤 낮춰야 할 수 있습니다.</li>
+      </ul>
+      <p>그래서 모니터는 ① 해상도(성능에 직결) → ② 크기(책상 깊이와 용도) → ③ 주사율 → ④ 패널 → ⑤ G-Sync 호환 여부 순으로 좁혀 가면 편합니다.</p>
+
+      <div class="note answer">
+        <p><strong>결론 요약</strong> — 프레임·가성비가 최우선이면 <strong>27인치 FHD 144Hz</strong>. 영상·과제용 화면이 크면 좋거나 추후 그래픽카드 업그레이드까지 생각한다면 <strong>32인치 QHD</strong>를 고르세요. 단, <strong>32인치 FHD는 픽셀(도트)이 커 보여 추천하지 않습니다.</strong></p>
+      </div>
+
+      <h2 id="s2"><span class="no">02</span>한눈에 비교: LG 울트라기어 6종</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>모델</th><th>크기·해상도</th><th>주사율·패널</th><th>특징</th><th>2026년 12월 기준 약 가격</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>27G411BW</td>
+              <td>27인치 FHD</td>
+              <td>144Hz · IPS</td>
+              <td>G-Sync 호환 인증</td>
+              <td class="price">약 169,000원</td>
+            </tr>
+            <tr>
+              <td>24G411B</td>
+              <td>23.8인치 FHD</td>
+              <td>144Hz · IPS</td>
+              <td>선명한 픽셀 밀도</td>
+              <td class="price">약 175,990원</td>
+            </tr>
+            <tr>
+              <td>24GS60F</td>
+              <td>24인치 FHD</td>
+              <td>180Hz · IPS</td>
+              <td>FPS 고주사율</td>
+              <td class="price">약 243,000원</td>
+            </tr>
+            <tr>
+              <td>32G600A</td>
+              <td>32인치 QHD</td>
+              <td>180Hz · VA 커브드(1000R)</td>
+              <td>QHD 가성비</td>
+              <td class="price">약 292,850원</td>
+            </tr>
+            <tr>
+              <td>32GS85Q</td>
+              <td>32인치 QHD</td>
+              <td>180Hz · Nano-IPS 평면</td>
+              <td>G-Sync 호환 인증</td>
+              <td class="price">약 366,000원</td>
+            </tr>
+            <tr>
+              <td>32G620B</td>
+              <td>32인치 QHD</td>
+              <td>200Hz · IPS 평면</td>
+              <td>높은 주사율</td>
+              <td class="price">약 369,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">가격은 2026년 12월 다나와 기준 대략가이며, 판매처·행사·시점에 따라 변동될 수 있습니다. (24G411B는 LG전자 공식몰 등에서 17만 원대 초반부터 보이는 경우도 있습니다.)</p>
+
+      <p>참고로 픽셀 간격(픽셀 피치)을 보면 <strong>27인치 FHD는 0.311mm</strong>, <strong>24인치 FHD는 0.275mm</strong>, <strong>32인치 QHD는 0.272mm</strong> 수준입니다(LG 제품 스펙 기준). 같은 FHD라면 24인치가 더 촘촘해 글자가 또렷하고, 32인치 FHD는 픽셀 간격이 약 0.36mm 수준까지 커져 화면이 뭉개져 보일 수 있습니다.</p>
+
+      <h2 id="s3"><span class="no">03</span>27·24인치 FHD 추천 포인트</h2>
+
+      <h3>27G411BW — RTX 2060과 성능 낭비 없이 딱 맞는 1픽 <span class="pick">추천 1순위</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 27인치 FHD(1920×1080) · 144Hz · IPS · <strong>NVIDIA G-Sync 호환 인증</strong> · HDR10 · sRGB 99%(Typ.) · 250nit · 1ms MBR</li>
+        <li><strong>왜 1픽인가</strong>: RTX 2060이 FHD에서 뽑아낼 수 있는 프레임(144Hz 전후)과 모니터 주사율이 정확히 맞아떨어져, 그래픽카드 성능을 남기지 않고 다 쓰는 조합입니다. 약 169,000원으로 6종 중 가장 저렴하고, G-Sync 호환 인증까지 받은 모델입니다.</li>
+        <li><strong>단점</strong>: 스탠드는 틸트(상하 각도)만 되고 높낮이 조절은 안 됩니다. 스피커는 없습니다. 동봉 케이블이 HDMI 케이블이라, G-Sync 호환을 쓰려면 DP 케이블을 따로 준비해야 합니다.</li>
+      </ul>
+
+      <h3>24G411B — 작은 책상을 쓰거나, 화면이 더 또렷했으면 <span class="pick">대안</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 23.8인치(60.4cm) FHD · 144Hz · IPS · NVIDIA G-Sync 호환 인증 · HDR10 · 250nit · 1500:1 명암비 · 3.3kg</li>
+        <li><strong>추천 포인트</strong>: FHD 중 픽셀 간격(0.275mm)이 가장 촘촘해 같은 해상도에서 글자와 화면이 가장 선명합니다. 책상이 좁거나 모니터를 가까이서 보는 편이라면 27인치보다 이 모델이 더 편할 수 있습니다. 가격은 약 175,990원으로 27G411BW와 비슷합니다.</li>
+      </ul>
+
+      <h3>24GS60F — FPS를 진지하게 즐긴다면 <span class="pick warn">주사율 특화</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 24인치 FHD · 180Hz · IPS · 1ms(GTG) · 300nit · HDR10 · 4kg</li>
+        <li><strong>추천 포인트</strong>: 6종 중 FHD에서 가장 높은 180Hz 주사율로, 발로란트·오버워치 2 같은 경쟁 게임에서 화면이 더 매끄럽습니다. 다만 180Hz를 살리려면 게임에서 프레임이 180 이상 나와야 하고, 가격은 약 243,000원으로 27G411BW보다 7만 원 이상 비쌉니다. RTX 2060으로 FPS를 본격적으로 파는 게 아니라면 27G411BW가 가성비가 좋습니다.</li>
+      </ul>
+
+      <h2 id="s4"><span class="no">04</span>32인치 QHD 추천 포인트 (평면 IPS vs 커브드 VA)</h2>
+      <p>32인치 QHD는 영상을 크게 보거나 과제·문서 창을 나란히 띄워 놓기에 좋습니다. 다만 <strong>당장 RTX 2060으로 QHD 고사양 게임을 돌리면 벅찰 수 있어</strong>, 옵션을 타협해서 쓸 각오가 되거나 <strong>향후 그래픽카드 업그레이드</strong>를 전제로 고르는 게 맞습니다.</p>
+
+      <h3>32GS85Q — 32인치 QHD 중 가장 균형 잡힌 선택 <span class="pick">추천 1순위</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 32인치 QHD(2560×1440) · 180Hz · Nano-IPS 평면 · <strong>NVIDIA G-Sync 호환 인증</strong> · 1ms(GTG) · 350nit · DCI-P3 98%(Typ.) · HDR10</li>
+        <li><strong>추천 포인트</strong>: G-Sync 호환 인증 모델 중 가장 저렴하며(약 366,000원), 높낮이 조절(0~110mm)·피벗(세로 회전) 스탠드에 DP 케이블까지 기본 동봉됩니다. 색 재현이 좋아 영상 감상·작업용으로도 부족하지 않습니다.</li>
+      </ul>
+
+      <h3>32G620B — 주사율을 조금 더 챙기고 싶다면 <span class="pick">대안</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 32인치 QHD · 200Hz · IPS 평면 · NVIDIA G-Sync 호환 인증 · 1ms(GTG) · 300nit · 1200:1 명암비 · HDR10</li>
+        <li><strong>추천 포인트</strong>: 약 369,000원으로 32GS85Q와 가격이 비슷하면서 주사율이 200Hz로 조금 더 높습니다. 높낮이·피벗·스위블 스탠드까지 지원합니다. (추후 업그레이드할 그래픽카드에서 200Hz를 뽑을 수 있을 때 진가가 나옵니다.)</li>
+      </ul>
+
+      <h3>32G600A — QHD 입문 가성비, 커브드 VA <span class="pick warn">가성비</span></h3>
+      <ul>
+        <li><strong>스펙</strong>: 32인치 QHD · 180Hz · VA 커브드(1000R) · 3000:1 명암비 · 300nit · sRGB 99%(Typ.) · HDR10</li>
+        <li><strong>추천 포인트</strong>: 약 292,850원으로 32인치 QHD 3종 중 가장 저렴합니다. 3000:1 명암비로 어두운 장면이 깊고, 1000R 곡면(반지름 1m 원의 곡률)이 게임 몰입감을 살려 줍니다. 높낮이·스위블 스탠드와 DP 케이블 동봉.</li>
+        <li><strong>주의</strong>: LG 제품 스펙 기준 NVIDIA G-Sync 호환 인증 모델이 아니라 AMD 프리싱크 지원 모델입니다. 엔비디아 그래픽카드(RTX 2060)에서 가변 주사율을 기대한다면 G-Sync 호환 인증이 있는 모델을 고르는 편이 안전합니다.</li>
+      </ul>
+
+      <h3>평면 IPS vs 커브드 VA, 간단 정리</h3>
+      <ul>
+        <li><strong>IPS(평면)</strong>: 시야각이 넓고(178°) 색이 자연스러워 영상 감상과 문서·작업에 유리합니다. 화면이 평면이라 글과 표가 반듯하게 보입니다.</li>
+        <li><strong>VA(1000R 커브드)</strong>: 명암비가 높아(3000:1) 검은색이 깊고, 휘어진 화면이 시선을 감싸 게임 몰입감이 좋습니다. 다만 화면 곡률 때문에 문서·표 편집이 약간 어색할 수 있고, 시야각은 IPS보다 좁은 편입니다.</li>
+      </ul>
+
+      <h2 id="s5"><span class="no">05</span>중고(당근마켓 등) 구매 체크리스트</h2>
+      <p>같은 모델이라도 중고는 새 제품 가격과의 차이를 먼저 따져 봐야 합니다. 아래 항목을 순서대로 확인해 보세요.</p>
+      <ul>
+        <li><strong>새 제품 최저가와 먼저 비교</strong>: 중고 매물이 새 제품 최저가보다 비싼 경우가 실제로 있습니다. 판매 글의 모델명을 확인한 뒤 다나와·LG 공식몰 최저가와 비교해, <strong>중고가가 새 제품보다 싸지 않으면 패스</strong>하세요.</li>
+        <li><strong>택배보다 직거래 권장</strong>: 모니터는 파손 위험이 크고 배송비도 따로 듭니다. 가능하면 직거래로 전원을 켜서 화면을 직접 확인하세요.</li>
+        <li><strong>풀박스·구성품 확인</strong>: 박스, 스탠드, 어댑터, 케이블이 모두 있는지 봅니다. 특히 27G411BW·24G411B는 기본 동봉이 HDMI 케이블이고 DP 케이블은 들어 있지 않아, DP 케이블이 포함되는지 확인해야 합니다.</li>
+        <li><strong>불량 화소·잔상·백라이트 확인</strong>: 전원을 켠 뒤 검은색·흰색·빨간색·초록색·파란색 단색 화면을 띄워 불량 화소와 얼룩(백라이트 누설)을 확인합니다. 패널 가장자리 스크래치와 깜빡임도 봅니다.</li>
+        <li><strong>모델명·사용 기간·보증 확인</strong>: 비슷한 이름의 다른 모델(예: 32GS85Q와 32GS75Q)과 섞이지 않았는지, 사용 기간과 영수증·보증 기간(LG 모니터 보증 1년)이 남았는지 확인하세요.</li>
+      </ul>
+
+      <h2 id="s6"><span class="no">06</span>연결 팁: G-Sync 호환은 DP(DisplayPort) 케이블로</h2>
+      <ul>
+        <li><strong>NVIDIA G-Sync 호환 기능은 DP 케이블로 연결해야 제대로 동작합니다.</strong> LG 제품 안내에도 “PC와 모니터를 DP 입력 단자로 연결해야 한다”고 적혀 있습니다. RTX 2060은 DisplayPort 1.4 출력을 지원하므로, 모니터의 DP 입력과 그래픽카드의 DP 출력을 DP-DP 케이블로 연결하세요.</li>
+        <li><strong>고주사율도 DP 연결 기준인 모델이 많습니다.</strong> 32GS85Q와 32G600A는 DP 1.4 연결 시 최대 180Hz, HDMI 2.0 연결 시 144Hz까지입니다. 180Hz를 쓰려면 DP 케이블이 필수입니다.</li>
+        <li><strong>동봉 케이블 확인</strong>: 32GS85Q·32G600A는 DP 케이블이 기본 포함이지만, 27G411BW·24G411B는 HDMI 케이블만 들어 있어 DP 케이블을 따로 사야 합니다.</li>
+        <li><strong>설정 확인 순서</strong>: ① 모니터 메뉴(OSD)에서 Adaptive Sync/FreeSync 관련 기능 켜기 → ② NVIDIA 제어판 → ‘G-SYNC 설정’에서 G-SYNC 호환 사용 체크 → ③ Windows ‘설정 → 시스템 → 디스플레이 → 고급 디스플레이’에서 주사율을 144Hz(또는 180Hz)로 변경.</li>
+      </ul>
+
+      <h2 id="s7"><span class="no">07</span>정리: 결국 무엇을 사야 할까</h2>
+      <div class="note">
+        <p><strong>프레임·가성비 최우선</strong> → <strong>LG 울트라기어 27G411BW</strong>(약 169,000원). RTX 2060의 성능과 144Hz 주사율이 딱 맞는 1픽으로, G-Sync 호환 인증까지 있습니다. (작은 책상을 쓰면 24G411B도 좋은 대안)</p>
+        <p><strong>32인치를 원한다</strong> → <strong>32GS85Q</strong>(약 366,000원, 평면 Nano-IPS·G-Sync 호환 인증) 또는 가성비를 원하면 <strong>32G600A</strong>(약 292,850원, 커브드 VA). 32인치 FHD는 픽셀이 커 보여 피하세요.</p>
+        <p><strong>중고로 산다면</strong> → 새 제품 최저가와 비교 후, 택배보다 직거래로 불량 화소까지 확인하고, 연결은 꼭 DP 케이블로.</p>
+      </div>
+
+      <div class="sources">
+        <h3>참고 출처</h3>
+        <ol>
+          <li><a href="https://www.lge.co.kr/product/monitors/27g411bw" target="_blank" rel="noopener">LG전자 — 울트라기어 게이밍모니터 27G411BW 제품 스펙</a></li>
+          <li><a href="https://www.lge.co.kr/product/monitors/24g411b" target="_blank" rel="noopener">LG전자 — 울트라기어 게이밍모니터 24G411B 제품 스펙</a></li>
+          <li><a href="https://www.lge.co.kr/product/monitors/32gs85q" target="_blank" rel="noopener">LG전자 — 울트라기어 게이밍모니터 32GS85Q 제품 스펙</a></li>
+          <li><a href="https://www.lge.co.kr/product/monitors/32g600a" target="_blank" rel="noopener">LG전자 — 울트라기어 게이밍모니터 32G600A 제품 스펙</a></li>
+          <li><a href="https://prod.danawa.com/info/?cate=11355782&amp;pcode=123650487" target="_blank" rel="noopener">다나와 — LG전자 울트라기어 27G411BW 가격비교</a></li>
+          <li><a href="https://prod.danawa.com/info/?pcode=122694670" target="_blank" rel="noopener">다나와 — LG전자 울트라기어 24G411B 가격비교</a></li>
+          <li><a href="https://m.danawa.com/product/product.html?cateCode=112757&amp;code=55043174&amp;keyword=LG%EB%AA%A8%EB%8B%88%ED%84%B0" target="_blank" rel="noopener">다나와 — LG전자 울트라기어 24GS60F 가격비교</a></li>
+          <li><a href="https://prod.danawa.com/info/?pcode=62639822" target="_blank" rel="noopener">다나와 — LG전자 울트라기어 32GS85Q 가격비교</a></li>
+          <li><a href="https://prod.danawa.com/info/?cate=11255779&amp;pcode=122703346" target="_blank" rel="noopener">다나와 — LG전자 울트라기어 32G620B 가격비교</a></li>
+        </ol>
+        <p style="margin-top: 14px; font-size: 13px; color: var(--muted);">※ 본문 가격은 2026년 12월 다나와 기준 대략가로, 실제 판매가·재고는 달라질 수 있습니다.</p>
+      </div>
+
+      <p style="margin-top: 26px;"><a href="../index.html">← Game News Day (GND) 첫 페이지로 돌아가기</a></p>
+    </article>
+
+    <footer>© 2026 Game News Day (GND) · 게임 소식 &amp; 할인 노트</footer>
+  </div>
+</body>
+</html>
