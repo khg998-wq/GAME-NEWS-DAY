@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 상반기 기대작 정리: 스트레인저 댄 헤븐 · 페르소나 4 리바이벌 · 페르소나 6 · Game News Day (GND)</title>
+  <meta name="description" content="2027년 상반기 기대작 세 편 정리 — STRANGER THAN HEAVEN(2027년 1월 15일), 페르소나 4 리바이벌(2027년 2월 18일), 페르소나 6 신규 티저 소식." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #171d2a;
+      --border: #222b3a;
+      --text: #e7ebf3;
+      --muted: #93a0b5;
+      --accent: #8b6bff;
+      --accent-2: #2fd4ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(139, 107, 255, 0.18), transparent 60%),
+        radial-gradient(700px 360px at 95% 0%, rgba(47, 212, 255, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 36px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: -0.01em; }
+    .brand:hover { text-decoration: none; opacity: 0.9; }
+    .brand .dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px;
+      background: rgba(19, 24, 34, 0.7);
+    }
+    .back:hover { color: var(--text); text-decoration: none; border-color: #33405a; }
+    article {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px 30px;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(139, 107, 255, 0.16); color: #c9bbff;
+      border: 1px solid rgba(139, 107, 255, 0.35); font-size: 12px; font-weight: 600;
+    }
+    h1 { font-size: clamp(25px, 5vw, 35px); line-height: 1.32; letter-spacing: -0.02em; margin: 0 0 22px; }
+    h2 {
+      font-size: clamp(20px, 3.6vw, 24px); line-height: 1.4; letter-spacing: -0.015em;
+      margin: 40px 0 6px; padding-top: 26px; border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; margin-top: 30px; }
+    h2 .no { color: var(--accent-2); margin-right: 8px; font-weight: 700; }
+    h3 { font-size: 16px; margin: 22px 0 8px; color: #eef2fa; letter-spacing: -0.01em; }
+    p { margin: 0 0 16px; color: #d5dce9; }
+    ul { margin: 0 0 18px; padding-left: 20px; color: #d5dce9; }
+    li { margin-bottom: 8px; }
+    li strong { color: #ffffff; }
+    .lead { font-size: 17px; color: #dfe6f3; }
+    .note {
+      border-left: 3px solid var(--accent);
+      background: rgba(139, 107, 255, 0.08);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px; margin: 22px 0; color: #cfd6e6; font-size: 15px;
+    }
+    .note p:last-child { margin-bottom: 0; }
+    .table-scroll { overflow-x: auto; margin: 18px 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+    td:first-child { font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .src { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+    .src a { color: #8ad9ef; }
+    .sources { margin-top: 38px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: #c4cddd; }
+    .sources h3 { margin-top: 0; }
+    .sources ol { margin: 0; padding-left: 20px; }
+    .sources li { margin-bottom: 8px; word-break: break-all; }
+    footer { margin-top: 28px; text-align: center; font-size: 13px; color: #6f7c92; }
+    @media (max-width: 520px) {
+      article { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../index.html">
+        <span class="dot">🎮</span>
+        <span>Game News Day (GND)<small>게임 소식 &amp; 할인 노트</small></span>
+      </a>
+      <a class="back" href="../index.html">← 첫 페이지로</a>
+    </div>
+
+    <article>
+      <div class="meta">
+        <span class="tag">신작 소식</span>
+        <span>2026. 12. 30.</span>
+      </div>
+      <h1>2027년 상반기 기대작 정리: 스트레인저 댄 헤븐 · 페르소나 4 리바이벌 · 페르소나 6</h1>
+
+      <p class="lead">2026년 마지막 달에도 반가운 소식이 쏟아졌습니다. 2027년 상반기를 기대하게 만드는 세 작품—<strong>스트레인저 댄 헤븐</strong>, <strong>페르소나 4 리바이벌</strong>, <strong>페르소나 6</strong>—의 최신 소식을 출시일 순서대로 정리해 봤습니다.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>작품</th><th>출시일</th><th>플랫폼</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>STRANGER THAN HEAVEN</td>
+              <td>2027년 1월 15일</td>
+              <td>PS5 · Xbox Series X|S · PC · Xbox Game Pass(데이원)</td>
+            </tr>
+            <tr>
+              <td>페르소나 4 리바이벌</td>
+              <td>2027년 2월 18일<br />Switch 2: 2027년 5월 20일</td>
+              <td>PC · PS5 · Xbox Series X|S · Nintendo Switch 2</td>
+            </tr>
+            <tr>
+              <td>페르소나 6</td>
+              <td>미정 (페르소나 4 리바이벌 이후)</td>
+              <td>PS5 · Xbox Series X|S · Windows · Steam · Switch 2 · Xbox Game Pass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2><span class="no">01</span>STRANGER THAN HEAVEN — 2027년 1월 15일</h2>
+      <p>세가의 RGG 스튜디오가 선보이는 신작 액션 어드벤처입니다. <strong>5개 시대와 도시</strong>를 배경으로 펼쳐지는 이야기가 특징이죠. 출시가 두 주 앞으로 다가온 지금, 소식도 연달아 나오고 있습니다.</p>
+      <ul>
+        <li><strong>출시일</strong>: 2027년 1월 15일</li>
+        <li><strong>플랫폼</strong>: PS5, Xbox Series X|S, PC(Steam · Microsoft Store/Xbox 앱), <strong>Xbox Game Pass 데이원</strong>, Xbox Cloud Gaming</li>
+        <li><strong>골드행</strong>: 2026년 12월 8일 공식 발표 — 개발이 모두 끝났고 출시일이 그대로 유지됩니다.</li>
+        <li><strong>위시리스트 150만 건 돌파</strong>: 2026년 12월 29일 보도 — 출시를 앞두고 기대감이 꾸준히 올라가는 모습입니다.</li>
+        <li><strong>PC 데모</strong>: 프롤로그 데모 PC판도 본편 출시와 함께 제공될 예정입니다.</li>
+      </ul>
+      <p class="src">출처: <a href="https://www.sega.co.jp/en/release/260608_3.html" target="_blank" rel="noopener">SEGA 공식 발표</a> · <a href="https://www.kitguru.net/gaming/joao-silva/rgg-studios-stranger-than-heaven-surpasses-1-5-million-wishlists-ahead-of-launch/" target="_blank" rel="noopener">KitGuru</a> · <a href="https://www.techtimes.com/articles/332403/20261209/stranger-heaven-goes-gold-keeps-january-15-release-date-pre-order-weapon-needs-update.htm" target="_blank" rel="noopener">TechTimes</a></p>
+
+      <h2><span class="no">02</span>페르소나 4 리바이벌 — 2027년 2월 18일 (Switch 2는 5월 20일)</h2>
+      <p>아틀러스가 <strong>페르소나 6보다 먼저 출시되는 작품</strong>으로 안내한 타이틀입니다. 먼저 나오는 만큼 2027년 상반기 라인업의 첫 테이프를 끊는 작품이 될 것 같네요.</p>
+      <ul>
+        <li><strong>출시일</strong>: 2027년 2월 18일 (PC · PS5 · Xbox Series X|S)</li>
+        <li><strong>Nintendo Switch 2</strong>: 2027년 5월 20일</li>
+      </ul>
+      <p class="src">출처: <a href="https://oxogames.gg/ko/articles/persona-6-teaser-green-eyed-stranger-and-new-music/" target="_blank" rel="noopener">OXOGames</a></p>
+
+      <h2><span class="no">03</span>페르소나 6 — 신규 티저 공개, 출시일은 미정</h2>
+      <p>아틀러스 P-Studio의 차기 넘버링 작품입니다. 2026년 12월 11일(한국시간) <strong>The Game Awards 2026</strong>의 페르소나 30주년 기념 공연 피날레에서 신규 티저가 공개됐습니다.</p>
+      <ul>
+        <li><strong>티저 내용</strong>: 초록빛이 감도는 복도, 주인공으로 추정되는 <strong>초록 눈의 소년</strong>, 3명의 캐릭터 실루엣, 그리고 <strong>록 스타일의 신곡</strong>이 처음 공개됐습니다.</li>
+        <li><strong>시그니처 컬러</strong>: 3(파랑) → 4(노랑) → 5(빨강) → <strong>6(초록)</strong>. 시리즈를 대표하는 색의 흐름이 이번에도 이어집니다.</li>
+        <li><strong>플랫폼</strong>: PS5, Xbox Series X|S, Windows, Steam, <strong>Nintendo Switch 2</strong>, Xbox Game Pass</li>
+        <li><strong>출시일</strong>: 미정 — <strong>페르소나 4 리바이벌 이후</strong> 출시 예정입니다.</li>
+        <li><strong>특징</strong>: 전작을 안 해 봐도 바로 즐길 수 있는 독립적인 스토리, 그리고 시리즈 특유의 <strong>일상·인간관계 + 초자연적 모험</strong> 조합이 그대로 유지됩니다.</li>
+      </ul>
+      <p class="src">출처: <a href="https://www.sega.jp/topics/detail/261211_1/" target="_blank" rel="noopener">SEGA 공식 발표</a> · <a href="https://www.famitsu.com/article/202612/96959" target="_blank" rel="noopener">패미통</a> · <a href="https://www.gematsu.com/2026/12/persona-6-protagonist-appearance-teased" target="_blank" rel="noopener">Gematsu</a></p>
+
+      <h2><span class="no">04</span>보너스: 하시노 카츠라 디렉터의 신작 암시</h2>
+      <p>2026년 12월 29일 패미통 연말 인터뷰에서 <strong>페르소나 5</strong>와 <strong>메타포</strong>를 이끈 하시노 카츠라 디렉터가 <strong>“JRPG 3.0”</strong>을 목표로 한 미공개 신작 RPG를 개발 중이라고 언급했습니다. 다만 페르소나 6의 디렉터는 아니며, 공식 발표까지는 아직 시간이 더 걸릴 예정이라고 하네요.</p>
+      <p class="src">출처: <a href="https://comicbook.com/gaming/news/persona-metaphor-director-new-game-rpg-tease/" target="_blank" rel="noopener">ComicBook</a></p>
+
+      <div class="note">
+        <p><strong>정리하면</strong> — 1월 15일 스트레인저 댄 헤븐 → 2월 18일 페르소나 4 리바이벌(스위치 2는 5월 20일) → 페르소나 6은 티저만 공개된 상태로 출시일 미정. 2027년 상반기는 RPG 팬에게 꽤 바쁜 해가 될 것 같습니다.</p>
+      </div>
+
+      <div class="sources">
+        <h3>참고 출처</h3>
+        <ol>
+          <li><a href="https://www.sega.co.jp/en/release/260608_3.html" target="_blank" rel="noopener">SEGA — STRANGER THAN HEAVEN 공식 발표</a></li>
+          <li><a href="https://www.kitguru.net/gaming/joao-silva/rgg-studios-stranger-than-heaven-surpasses-1-5-million-wishlists-ahead-of-launch/" target="_blank" rel="noopener">KitGuru — 위시리스트 150만 건 돌파 보도</a></li>
+          <li><a href="https://www.techtimes.com/articles/332403/20261209/stranger-heaven-goes-gold-keeps-january-15-release-date-pre-order-weapon-needs-update.htm" target="_blank" rel="noopener">TechTimes — 골드행 및 1월 15일 출시일 보도</a></li>
+          <li><a href="https://oxogames.gg/ko/articles/persona-6-teaser-green-eyed-stranger-and-new-music/" target="_blank" rel="noopener">OXOGames — 페르소나 6 티저 및 페르소나 4 리바이벌 일정</a></li>
+          <li><a href="https://www.sega.jp/topics/detail/261211_1/" target="_blank" rel="noopener">SEGA — 페르소나 6 공식 발표</a></li>
+          <li><a href="https://www.famitsu.com/article/202612/96959" target="_blank" rel="noopener">패미통 — 페르소나 6 보도</a></li>
+          <li><a href="https://www.gematsu.com/2026/12/persona-6-protagonist-appearance-teased" target="_blank" rel="noopener">Gematsu — 페르소나 6 주인공 모습 티저</a></li>
+          <li><a href="https://comicbook.com/gaming/news/persona-metaphor-director-new-game-rpg-tease/" target="_blank" rel="noopener">ComicBook — 하시노 카츠라 디렉터 신작 암시</a></li>
+        </ol>
+      </div>
+
+      <p style="margin-top: 26px;"><a href="../index.html">← Game News Day (GND) 첫 페이지로 돌아가기</a></p>
+    </article>
+
+    <footer>© 2026 Game News Day (GND) · 게임 소식 &amp; 할인 노트</footer>
+  </div>
+</body>
+</html>
