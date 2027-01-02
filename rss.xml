@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Game News Day (GND)</title>
+    <link>https://khg998-wq.github.io/GAME-NEWS-DAY/</link>
+    <description>게임 소식과 할인 정보를 정리하는 개인 블로그 — 신작·업데이트·할인·무료 배포 소식을 핵심만 골라 정리합니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Sat, 02 Jan 2027 19:40:00 +0900</lastBuildDate>
+    <atom:link href="https://khg998-wq.github.io/GAME-NEWS-DAY/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>페이데이 3 무료 배포: 에픽게임즈 32,300원 → 0원, 1월 8일 새벽 1시까지 영구 소장</title>
+      <link>https://khg998-wq.github.io/GAME-NEWS-DAY/posts/005-epic-free-payday-3-2027.html</link>
+      <guid isPermaLink="true">https://khg998-wq.github.io/GAME-NEWS-DAY/posts/005-epic-free-payday-3-2027.html</guid>
+      <pubDate>Fri, 01 Jan 2027 20:42:51 +0900</pubDate>
+      <description>에픽게임즈 스토어가 2026 연말 무료 배포의 마지막 16번째 작품으로 《페이데이 3(PAYDAY 3)》 기본 게임을 2027년 1월 1일 새벽 1시부터 1월 8일 새벽 1시(KST)까지 0원에 푼다. 한국 정가 32,300원 → 0원, 한국어 자막 지원, 1~4인 협동 강도 FPS. 3주년 업데이트로 유료 하이스트 DLC가 본편에 통합되고 Nebula 계정 의무도 사라졌다. 한국 계정 수령 방법과 주의사항까지 정리.</description>
+    </item>
+    <item>
+      <title>스팀 겨울 할인 2026 막바지 추천작 7선: 최대 90% 할인 대작만 골라보기 (1월 5일 마감)</title>
+      <link>https://khg998-wq.github.io/GAME-NEWS-DAY/posts/004-steam-winter-sale-2026-picks.html</link>
+      <guid isPermaLink="true">https://khg998-wq.github.io/GAME-NEWS-DAY/posts/004-steam-winter-sale-2026-picks.html</guid>
+      <pubDate>Wed, 30 Dec 2026 20:22:57 +0900</pubDate>
+      <description>2026 스팀 겨울 할인 막바지 추천작 7선. 호그와트 레거시(-90%, 7,980원), 디트로이트: 비컴 휴먼(-90%, 4,550원), 렘넌트 II(-90%, 5,300원), 디스코 엘리시움(-90%, 4,100원), 포탈 2(-80%, 2,200원), 바이오하자드 RE:4(-75%), 레드 데드 리뎀션 2(-75%) — 2026년 12월 30일 기준 한국 스팀 원화 가격과 1월 5일 새벽 3시 마감, 구매 전 체크 팁까지.</description>
+    </item>
+    <item>
+      <title>RTX 2060 게이밍 모니터 추천: LG 울트라기어 27인치(FHD) vs 32인치(QHD) 비교</title>
+      <link>https://khg998-wq.github.io/GAME-NEWS-DAY/posts/003-rtx-2060-lg-monitor-guide.html</link>
+      <guid isPermaLink="true">https://khg998-wq.github.io/GAME-NEWS-DAY/posts/003-rtx-2060-lg-monitor-guide.html</guid>
+      <pubDate>Wed, 30 Dec 2026 11:56:08 +0900</pubDate>
+      <description>RTX 2060(VRAM 6GB) 사용자를 위한 LG 울트라기어 게이밍 모니터 구매 가이드. 27인치 FHD 144Hz와 32인치 QHD 180~200Hz 모델 6종의 스펙·2026년 12월 다나와 기준 가격, 중고 구매 체크리스트, DP 케이블 연결 팁까지 정리했습니다.</description>
+    </item>
+    <item>
+      <title>2027년 상반기 기대작 정리: 스트레인저 댄 헤븐 · 페르소나 4 리바이벌 · 페르소나 6</title>
+      <link>https://khg998-wq.github.io/GAME-NEWS-DAY/posts/002-2027-big-preview-sth-persona.html</link>
+      <guid isPermaLink="true">https://khg998-wq.github.io/GAME-NEWS-DAY/posts/002-2027-big-preview-sth-persona.html</guid>
+      <pubDate>Wed, 30 Dec 2026 11:26:46 +0900</pubDate>
+      <description>2027년 상반기 기대작 세 편 정리 — STRANGER THAN HEAVEN(2027년 1월 15일), 페르소나 4 리바이벌(2027년 2월 18일), 페르소나 6 신규 티저 소식.</description>
+    </item>
+    <item>
+      <title>첫 글: 게임 소식·할인 블로그를 시작합니다</title>
+      <link>https://khg998-wq.github.io/GAME-NEWS-DAY/posts/001-welcome.html</link>
+      <guid isPermaLink="true">https://khg998-wq.github.io/GAME-NEWS-DAY/posts/001-welcome.html</guid>
+      <pubDate>Wed, 30 Dec 2026 11:21:02 +0900</pubDate>
+      <description>Game News Day (GND) — 게임 소식과 할인 정보를 정리하는 개인 블로그의 첫 글입니다.</description>
+    </item>
+  </channel>
+</rss>

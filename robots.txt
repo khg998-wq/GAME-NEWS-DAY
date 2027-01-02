@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khg998-wq.github.io/GAME-NEWS-DAY/sitemap.xml
