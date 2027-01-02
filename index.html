@@ -72,6 +72,19 @@
       padding: 5px 12px; border-radius: 999px;
     }
 
+    .game-banner {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px; padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(139, 107, 255, 0.55);
+      background: linear-gradient(120deg, rgba(139, 107, 255, 0.22), rgba(47, 212, 255, 0.14));
+      color: #f2f4ff; font-weight: 700; font-size: 15px;
+      box-shadow: 0 8px 28px rgba(139, 107, 255, 0.16);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .game-banner:hover { transform: translateY(-2px); border-color: rgba(47, 212, 255, 0.7); }
+    .game-banner .arrow { color: var(--accent-2); }
+
     h2.section {
       font-size: 15px; letter-spacing: 0.08em; color: var(--muted);
       text-transform: uppercase; margin: 0 0 16px; font-weight: 700;
@@ -137,6 +150,7 @@
         <span class="chip"># 신작 소식</span>
         <span class="chip"># 무료 배포</span>
       </div>
+      <a class="game-banner" href="games/neon-runner.html">🎮 미니게임 · 네온 러너 해보기 <span class="arrow">→</span></a>
     </header>
 
     <main>
