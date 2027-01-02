@@ -65,7 +65,17 @@
     .stat .value { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
     #score { color: #ffffff; }
     #best { color: #cdbcff; }
-    #speed { color: var(--accent-2); }
+    #speed { color: var(--accent-2); transition: color 0.15s ease; }
+    /* ⚡ 1,000점 돌파(오버드라이브) 중에는 SPEED를 핑크·시안 네온으로 강조 */
+    #speed.boosted {
+      color: #ff5c9c;
+      text-shadow: 0 0 8px rgba(255, 92, 156, 0.95), 0 0 18px rgba(47, 212, 255, 0.8);
+      animation: speedPulse 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes speedPulse {
+      from { text-shadow: 0 0 6px rgba(255, 92, 156, 0.8), 0 0 14px rgba(47, 212, 255, 0.55); }
+      to   { text-shadow: 0 0 14px rgba(255, 92, 156, 1), 0 0 28px rgba(47, 212, 255, 0.95); }
+    }
     .hud-spacer { flex: 1 1 auto; }
     .sound-btn {
       font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -186,7 +196,8 @@
 
       <div class="hint">
         <span><b>조작</b> · PC: <b>Space</b> / <b>↑</b> / <b>클릭</b> · 모바일: <b>탭</b> — 공중에서 한 번 더 누르면 <b>더블 점프</b>!</span>
-        <span><b>점수</b> · 달린 거리 + 네온 오브 <b>+50</b></span>
+        <span><b>점수</b> · 달린 거리 + 네온 오브 <b>+50</b> · <b>1,000점</b> 돌파 시 ⚡ 오버드라이브!</span>
+        <span><b>돌발</b> · 깜빡이는 <b>!</b> 표식은 갑자기 튀어오르는 장애물!</span>
       </div>
     </main>
 
@@ -224,7 +235,24 @@
       GRAVITY: 2200,
 
       // 장애물 최소 간격 (px) — 클수록 장애물 사이가 넓어져 쉬워집니다.
-      OBSTACLE_MIN_GAP: 320
+      OBSTACLE_MIN_GAP: 320,
+
+      // ⚡ 속도 부스트(오버드라이브) — 이 점수를 넘기면 속도가 확 빨라집니다.
+      // 속도 부스트가 시작되는 점수
+      BOOST_SCORE: 1000,
+      // 1,000점 돌파 시 속도 배율 (기본 속도 × 이 값) — 클수록 더 빨라집니다.
+      BOOST_MULTIPLIER: 1.35,
+
+      // 💥 돌발 이벤트 — 갑자기 튀어오르는 장애물
+      // 새 장애물이 돌발(튀어오르기) 장애물로 나올 확률 (0.33 = 약 1/3)
+      POPUP_EVENT_CHANCE: 0.33,
+      // 플레이어 앞 이 거리(px) 안으로 들어오면 튀어오르기 시작 — 클수록 미리 올라와 쉽습니다.
+      POPUP_TRIGGER_DIST: 340,
+      // 바닥에 잠복한 장애물이 위로 튀어오르는 높이 (px) — 클수록 높이 뛰어넘어야 합니다.
+      POPUP_JUMP_HEIGHT: 72,
+
+      // 🧩 게임 오버 파쇄(조각 깨짐) 연출 — 충돌 시 캐릭터가 깨져 흩어지는 네온 조각 개수
+      SHATTER_PIECES: 24
     };
 
     (() => {
@@ -242,6 +270,13 @@
       const DOUBLE_JUMP_RATIO = 0.86; // 두 번째 점프 세기 (첫 점프 대비)
       const SCORE_PER_PX = 0.05;      // 이동 거리 1px당 점수
       const ORB_SCORE = 50;           // 오브 획득 점수
+      const SPEED_BOOST_MAX_RATIO = 1.22; // 부스트 시 최대 속도 상한 배율 (SPEED_MAX × 이 값)
+      const BOOST_FLASH_TIME = 1.5;   // ⚡ SPEED UP! 배지 표시 시간(초)
+      const SHATTER_DURATION = 0.65;  // 게임 오버 파쇄 연출 시간(초) — 끝난 뒤 GAME OVER 패널 표시
+      const SHARD_GRAVITY = 1500;     // 파편에 작용하는 중력 (px/초²)
+      const POPUP_LATENT_H = 12;      // 튀어오르는 장애물이 바닥에 잠복해 있을 때 높이(px)
+      const POPUP_RISE_TIME = 0.26;   // 잠복 → 튀어오르는 데 걸리는 시간(초)
+      const POPUP_MIN_WINDOW = 0.55;  // 고속에서도 최소 이만큼(초)은 미리 튀어올라 반응할 수 있게
 
       // ---------- DOM ----------
       const scoreEl = document.getElementById('score');
@@ -278,7 +313,12 @@
         speed: CONFIG.SPEED_START,  // 현재 속도(px/초)
         score: 0,                   // 현재 점수
         best: Math.floor(loadNumber(STORAGE_BEST, 0)),
-        shake: 0                    // 화면 흔들림 강도
+        shake: 0,                   // 화면 흔들림 강도
+        boosted: false,             // ⚡ 오버드라이브(1,000점 돌파) 중인지
+        boostFlash: 0,              // ⚡ SPEED UP! 배지 남은 표시 시간(초)
+        overShown: false,           // GAME OVER 패널을 띄웠는지
+        panelAt: 0,                 // GAME OVER 패널을 띄운 시각(performance.now)
+        pendingOver: null           // 파쇄 연출이 끝나면 띄울 결과 정보
       };
 
       const player = {
@@ -293,6 +333,7 @@
       let obstacles = [];
       let orbs = [];
       let particles = [];
+      let shards = [];              // 게임 오버 파쇄 파편
       let stars = [];
       let floorScroll = 0;          // 바닥·배경 스크롤 누적(px)
       let distanceSinceSpawn = 0;   // 마지막 장애물 생성 후 이동한 거리(px)
@@ -396,6 +437,17 @@
         tone('triangle', 440, 660, 0.09, 0.04, 0);
         tone('triangle', 660, 990, 0.12, 0.04, 0.09);
       }
+      // 💥 돌발 장애물이 톡 튀어오르는 소리
+      function sfxPopup() {
+        tone('triangle', 180, 760, 0.16, 0.055, 0);
+        tone('square', 420, 1020, 0.09, 0.028, 0.06);
+      }
+      // ⚡ 1,000점 돌파 오버드라이브 팡파레
+      function sfxBoost() {
+        tone('sawtooth', 480, 960, 0.16, 0.05, 0);
+        tone('square', 960, 1440, 0.12, 0.032, 0.13);
+        tone('triangle', 720, 1620, 0.2, 0.035, 0.25);
+      }
 
       function renderSoundBtn() {
         soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
@@ -447,13 +499,77 @@
       function spawnCrashBurst() {
         const cx = player.x + player.w / 2;
         const cy = player.y - player.h / 2;
-        for (let i = 0; i < 34; i++) {
+        for (let i = 0; i < 22; i++) {
           const a = Math.random() * Math.PI * 2;
           const sp = rand(60, 380);
           addParticle(cx, cy, Math.cos(a) * sp, Math.sin(a) * sp - 60, rand(0.35, 0.8), rand(2, 4.5),
             ['#8b6bff', '#2fd4ff', '#ff5c9c', '#ffffff'][i % 4], 520);
         }
       }
+      // 💥 돌발 장애물이 튀어오르는 순간 바닥에서 튀는 네온 스파크
+      function spawnPopupBurst(x) {
+        for (let i = 0; i < 9; i++) {
+          addParticle(x + rand(-10, 10), GROUND_Y - 2, rand(-110, 110), rand(-240, -70),
+            rand(0.2, 0.4), rand(1.6, 3.2), i % 2 ? '#ffd166' : '#ff5c9c', 520);
+        }
+      }
+
+      // ---------- 게임 오버 파쇄(조각 깨짐) ----------
+      function spawnShatter() {
+        shards = [];
+        const cx = player.x + player.w / 2;
+        const cy = player.y - player.h / 2;
+        const count = Math.max(8, Math.round(CONFIG.SHATTER_PIECES));
+        const colors = ['#8b6bff', '#2fd4ff', '#ff5c9c', '#ffffff', '#b39bff', '#8fe6ff'];
+        for (let i = 0; i < count; i++) {
+          // 캐릭터 몸통 안에서 골고루 조각을 떼어 내 팡! 하고 흩어지게 합니다.
+          const ox = rand(-player.w / 2, player.w / 2);
+          const oy = rand(-player.h / 2, player.h / 2);
+          const dir = ox >= 0 ? 1 : -1;
+          const ang = rand(-Math.PI * 0.85, -Math.PI * 0.15);
+          const sp = rand(80, 340);
+          shards.push({
+            x: cx + ox,
+            y: cy + oy,
+            vx: Math.cos(ang) * sp * 0.55 + dir * rand(40, 190),
+            vy: Math.sin(ang) * sp - rand(60, 200),
+            rot: Math.random() * Math.PI * 2,
+            vr: rand(-11, 11),
+            size: rand(6, 13),
+            shape: i % 2 === 0 ? 'rect' : 'tri',
+            color: colors[i % colors.length],
+            life: SHATTER_DURATION * rand(0.88, 1),
+            maxLife: SHATTER_DURATION,
+            rest: false
+          });
+        }
+      }
+
+      function updateShards(dt) {
+        for (let i = shards.length - 1; i >= 0; i--) {
+          const s = shards[i];
+          s.life -= dt;
+          if (s.life <= 0) { shards.splice(i, 1); continue; }
+          if (s.rest) continue;
+          s.vy += SHARD_GRAVITY * dt;
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.rot += s.vr * dt;
+          // 바닥에 닿으면 튕겨 오르며 흩어짐
+          if (s.y >= GROUND_Y) {
+            s.y = GROUND_Y;
+            if (s.vy * 0.42 < 60) {
+              s.rest = true;
+              s.vx = 0; s.vy = 0; s.vr = 0;
+            } else {
+              s.vy = -s.vy * 0.42;
+              s.vx *= 0.7;
+              s.vr *= 0.65;
+            }
+          }
+        }
+      }
+
       function spawnTrail() {
         if (!player.onGround) return;
         addParticle(player.x + rand(0, 6), player.y - rand(0, 3), rand(-120, -40), rand(-40, -5),
@@ -487,21 +603,39 @@
           orbs.push({ x, y: obstacleTopY - rand(34, 58), r: 11, phase: Math.random() * Math.PI * 2 });
         }
       }
+      // 장애물 하나를 만듭니다 — POPUP_EVENT_CHANCE 확률로 돌발(튀어오르기) 장애물이 됩니다.
+      function makeObstacle(x, w, h, type) {
+        if (Math.random() < CONFIG.POPUP_EVENT_CHANCE) {
+          // 바닥에 납작하게 잠복해 있다가 플레이어가 가까워지면 위로 튀어오름
+          const fullH = POPUP_LATENT_H + CONFIG.POPUP_JUMP_HEIGHT;
+          return {
+            x, w, type,
+            popup: true,
+            fullH,
+            h: POPUP_LATENT_H,
+            y: GROUND_Y - POPUP_LATENT_H,
+            popped: false,   // 아직 튀어오르지 않음 (경고 마커 깜빡임)
+            popT: 0          // 튀어오르는 진행도 (0 → 1)
+          };
+        }
+        return { x, w, h, y: GROUND_Y - h, type, popup: false, fullH: h, popped: true, popT: 1 };
+      }
       function spawnPattern() {
         const startX = W + 40;
         if (Math.random() < 0.34) {
           // 더블 블록 (높이가 다른 두 블록이 나란히)
           const w = 30, gap = 18;
           const h1 = rand(44, 62), h2 = rand(44, 70);
-          obstacles.push({ x: startX, y: GROUND_Y - h1, w, h: h1, type: 'double' });
-          obstacles.push({ x: startX + w + gap, y: GROUND_Y - h2, w, h: h2, type: 'double' });
-          const topH = Math.max(h1, h2);
-          maybeAddOrb(startX + (2 * w + gap) / 2, GROUND_Y - topH);
+          const o1 = makeObstacle(startX, w, h1, 'double');
+          const o2 = makeObstacle(startX + w + gap, w, h2, 'double');
+          obstacles.push(o1, o2);
+          maybeAddOrb(startX + (2 * w + gap) / 2, GROUND_Y - Math.max(o1.fullH, o2.fullH));
         } else {
           // 싱글 네온 블록
           const w = rand(26, 40), h = rand(42, 76);
-          obstacles.push({ x: startX, y: GROUND_Y - h, w, h, type: 'single' });
-          maybeAddOrb(startX + w / 2, GROUND_Y - h);
+          const o = makeObstacle(startX, w, h, 'single');
+          obstacles.push(o);
+          maybeAddOrb(startX + w / 2, GROUND_Y - o.fullH);
         }
       }
 
@@ -511,8 +645,20 @@
           floorScroll += state.speed * dt;
 
           state.time += dt;
-          state.speed = Math.min(CONFIG.SPEED_MAX, CONFIG.SPEED_START + CONFIG.SPEED_ACCEL * state.time);
+          const baseSpeed = Math.min(CONFIG.SPEED_MAX, CONFIG.SPEED_START + CONFIG.SPEED_ACCEL * state.time);
+          const inOverdrive = state.score >= CONFIG.BOOST_SCORE;
+          // ⚡ 1,000점 돌파: 기본 속도에 부스트 배율을 곱해 최대 속도 상한도 조금 더 올립니다.
+          state.speed = inOverdrive
+            ? Math.min(CONFIG.SPEED_MAX * SPEED_BOOST_MAX_RATIO, baseSpeed * CONFIG.BOOST_MULTIPLIER)
+            : baseSpeed;
           state.score += state.speed * dt * SCORE_PER_PX;
+
+          if (inOverdrive && !state.boosted) {
+            state.boosted = true;
+            state.boostFlash = BOOST_FLASH_TIME;
+            speedEl.classList.add('boosted');
+            sfxBoost();
+          }
 
           // 플레이어 물리
           player.vy += CONFIG.GRAVITY * dt;
@@ -534,10 +680,33 @@
             nextGap = pickGap();
           }
 
-          // 장애물 이동 + 충돌
+          // 장애물 이동 + 돌발(튀어오르기) + 충돌
           for (let i = obstacles.length - 1; i >= 0; i--) {
             const o = obstacles[i];
             o.x -= state.speed * dt;
+
+            if (o.popup && !o.popped) {
+              const dist = o.x - (player.x + player.w);
+              // 기본 트리거 거리 + 속도가 빠를수록 최소 반응 시간(POPUP_MIN_WINDOW)을 보장
+              const triggerDist = Math.max(CONFIG.POPUP_TRIGGER_DIST, state.speed * POPUP_MIN_WINDOW);
+              if (dist <= triggerDist && o.x > player.x) {
+                o.popped = true;
+                o.popT = 0;
+                spawnPopupBurst(o.x + o.w / 2);
+                sfxPopup();
+              }
+            }
+
+            if (o.popup && o.popped && o.popT < 1) {
+              o.popT = Math.min(1, o.popT + dt / POPUP_RISE_TIME);
+              // ease-out-back: 바닥에서 튕기듯 살짝 넘었다가 제 높이에 안착
+              const u = o.popT - 1;
+              const ease = 1 + 2.70158 * u * u * u + 1.70158 * u * u;
+              const curH = POPUP_LATENT_H + (o.fullH - POPUP_LATENT_H) * ease;
+              o.h = curH;
+              o.y = GROUND_Y - curH;
+            }
+
             if (o.x + o.w < -30) { obstacles.splice(i, 1); continue; }
             if (hitsObstacle(o)) { die(); break; }
           }
@@ -577,6 +746,10 @@
           p.x += p.vx * dt;
           p.y += p.vy * dt;
         }
+
+        // 게임 오버 파쇄 파편 + ⚡ 배지 타이머
+        updateShards(dt);
+        if (state.boostFlash > 0) state.boostFlash = Math.max(0, state.boostFlash - dt);
 
         if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 46);
 
@@ -685,9 +858,79 @@
         ctx.restore();
       }
 
-      function drawObstacles() {
+      function drawPopupObstacle(o, t) {
+        const cx = o.x + o.w / 2;
+
+        if (!o.popped) {
+          // 바닥에 잠복한 납작한 패드 + 깜빡이는 스파크 (튀어오르기 예고)
+          const blink = 0.5 + 0.5 * Math.sin(t * 16 + o.x * 0.05);
+          ctx.save();
+          ctx.shadowColor = 'rgba(255, 209, 102, 0.95)';
+          ctx.shadowBlur = 12 + blink * 14;
+          ctx.fillStyle = 'rgba(255, 92, 156, 0.35)';
+          ctx.strokeStyle = '#ff5c9c';
+          ctx.lineWidth = 2.5;
+          roundRectPath(ctx, o.x, o.y, o.w, o.h, 5);
+          ctx.fill();
+          ctx.stroke();
+          for (let k = 0; k < 3; k++) {
+            const sx = o.x + ((k + 0.5) / 3) * o.w;
+            const sy = GROUND_Y - 4 - (k % 2) * 4 - blink * 7;
+            ctx.fillStyle = k % 2 ? '#ffd166' : '#8fe6ff';
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.7 + blink * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // 깜빡이는 '!' 경고 마커
+          const bob = Math.sin(t * 9 + o.x * 0.03) * 4;
+          const glow = 0.55 + 0.45 * Math.abs(Math.sin(t * 9));
+          ctx.save();
+          ctx.globalAlpha = glow;
+          ctx.translate(cx, GROUND_Y - 48 + bob);
+          ctx.shadowColor = 'rgba(255, 209, 102, 0.95)';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = '#ffd166';
+          ctx.font = '900 30px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('!', 0, 0);
+          ctx.restore();
+          return;
+        }
+
+        // 튀어오른 돌발 블록 — 핑크 네온 + 상단 화살표 표식
+        ctx.save();
+        ctx.shadowColor = 'rgba(255, 92, 156, 0.95)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = 'rgba(255, 92, 156, 0.20)';
+        ctx.strokeStyle = '#ff5c9c';
+        ctx.lineWidth = 2.5;
+        roundRectPath(ctx, o.x, o.y, o.w, o.h, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(o.x + 7, o.y + 12);
+        ctx.lineTo(o.x + 7, o.y + o.h - 8);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 209, 102, 0.95)';
+        ctx.beginPath();
+        ctx.moveTo(cx, o.y + 4);
+        ctx.lineTo(cx - 5, o.y + 12);
+        ctx.lineTo(cx + 5, o.y + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawObstacles(t) {
         for (let i = 0; i < obstacles.length; i++) {
           const o = obstacles[i];
+          if (o.popup) { drawPopupObstacle(o, t); continue; }
           const isDouble = o.type === 'double';
           ctx.save();
           ctx.shadowColor = isDouble ? 'rgba(255, 92, 156, 0.9)' : 'rgba(139, 107, 255, 0.9)';
@@ -742,6 +985,7 @@
       }
 
       function drawPlayer(t) {
+        if (state.mode === 'over') return;   // 게임 오버: 캐릭터는 파편으로 깨져 사라집니다
         const pw = player.w, ph = player.h;
         const cx = player.x + pw / 2;
         const top = player.y - ph;
@@ -791,6 +1035,73 @@
         ctx.globalAlpha = 1;
       }
 
+      function drawShards() {
+        for (let i = 0; i < shards.length; i++) {
+          const s = shards[i];
+          // 시간이 지날수록 투명해집니다.
+          const alpha = clamp(s.life / (SHATTER_DURATION * 0.55), 0, 1);
+          const z = s.size;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rot);
+          ctx.shadowColor = s.color;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = s.color;
+          if (s.shape === 'tri') {
+            ctx.beginPath();
+            ctx.moveTo(0, -z * 0.6);
+            ctx.lineTo(z * 0.62, z * 0.5);
+            ctx.lineTo(-z * 0.62, z * 0.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.beginPath();
+            ctx.moveTo(0, -z * 0.6);
+            ctx.lineTo(z * 0.24, z * 0.1);
+            ctx.lineTo(-z * 0.24, z * 0.1);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            roundRectPath(ctx, -z * 0.5, -z * 0.34, z, z * 0.68, 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+            ctx.fillRect(-z * 0.5 + 1.5, -z * 0.34 + 1.5, z * 0.32, z * 0.2);
+          }
+          ctx.restore();
+        }
+      }
+
+      // ⚡ 1,000점 돌파 순간 화면 가운데에 짧게 번지는 SPEED UP! 배지
+      function drawBoostFlash() {
+        if (state.boostFlash <= 0) return;
+        const p = 1 - state.boostFlash / BOOST_FLASH_TIME;   // 0 → 1
+        const alpha = state.boostFlash < 0.35 ? state.boostFlash / 0.35 : Math.min(1, p / 0.06);
+        const pop = p < 0.14 ? 0.55 + (p / 0.14) * 0.6 : 1.15 - Math.min(0.15, (p - 0.14) * 0.35);
+        ctx.save();
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.translate(W / 2, 118);
+        ctx.scale(pop, pop);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '900 52px -apple-system, BlinkMacSystemFont, "Segoe UI", "Arial Black", sans-serif';
+        ctx.shadowColor = 'rgba(255, 92, 156, 0.95)';
+        ctx.shadowBlur = 26;
+        const grad = ctx.createLinearGradient(-220, 0, 220, 0);
+        grad.addColorStop(0, '#ff5c9c');
+        grad.addColorStop(0.55, '#ffffff');
+        grad.addColorStop(1, '#2fd4ff');
+        ctx.fillStyle = grad;
+        ctx.fillText('⚡ SPEED UP!', 0, 0);
+        ctx.shadowBlur = 12;
+        ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.fillStyle = '#8fe6ff';
+        ctx.fillText('OVERDRIVE MODE · x' + CONFIG.BOOST_MULTIPLIER.toFixed(2), 0, 40);
+        ctx.restore();
+      }
+
       function render(t) {
         ctx.save();
         if (state.shake > 0.2) {
@@ -799,10 +1110,12 @@
         drawBackground(t);
         drawSkyline();
         drawFloor();
-        drawObstacles();
+        drawObstacles(t);
         drawOrbs(t);
         drawPlayer(t);
+        drawShards();
         drawParticles();
+        drawBoostFlash();
         ctx.restore();
       }
 
@@ -823,7 +1136,7 @@
           panelBadge.textContent = 'GND MINI GAME';
           panelTitle.textContent = 'NEON RUNNER';
           panelDesc.hidden = false;
-          panelDesc.textContent = '장애물을 뛰어넘고 네온 오브(+50)를 모아 점수를 올리세요!';
+          panelDesc.textContent = '장애물을 뛰어넘고 네온 오브(+50)를 모아 점수를 올리세요! 1,000점을 넘기면 ⚡ 오버드라이브!';
           panelScore.hidden = true;
           panelScore.innerHTML = '';
           actionBtn.textContent = '▶ 시작하기';
@@ -848,9 +1161,16 @@
         state.speed = CONFIG.SPEED_START;
         state.score = 0;
         state.shake = 0;
+        state.boosted = false;
+        state.boostFlash = 0;
+        state.overShown = false;
+        state.panelAt = 0;
+        state.pendingOver = null;
+        speedEl.classList.remove('boosted');
         obstacles = [];
         orbs = [];
         particles = [];
+        shards = [];
         player.y = GROUND_Y;
         player.vy = 0;
         player.onGround = true;
@@ -882,8 +1202,11 @@
       function die() {
         if (state.mode !== 'playing') return;
         state.mode = 'over';
-        state.shake = 16;
+        state.shake = 18;
         overAt = performance.now();
+        state.overShown = false;
+        // 💥 게임 오버: 캐릭터를 네온 조각으로 산산조각 + 화면 흔들림, 사운드는 즉시 재생
+        spawnShatter();
         spawnCrashBurst();
         sfxGameOver();
         const finalScore = Math.floor(state.score);
@@ -892,7 +1215,8 @@
           state.best = finalScore;
           saveValue(STORAGE_BEST, state.best);
         }
-        showOverlay('over', { score: finalScore, best: state.best, isNewBest: isNewBest });
+        // GAME OVER 패널은 파쇄 연출(SHATTER_DURATION)이 끝난 뒤 loop에서 띄웁니다.
+        state.pendingOver = { score: finalScore, best: state.best, isNewBest: isNewBest };
         updateHud(true);
       }
 
@@ -903,7 +1227,10 @@
           doJump();
           return;
         }
-        if (state.mode === 'over' && performance.now() - overAt < RESTART_LOCK_MS) return;
+        if (state.mode === 'over') {
+          // 파쇄 연출이 끝나고 GAME OVER 패널이 뜬 뒤에만 재시작할 수 있습니다.
+          if (!state.overShown || performance.now() - state.panelAt < RESTART_LOCK_MS) return;
+        }
         startGame();
       }
 
@@ -940,6 +1267,12 @@
         if (dt < 0) dt = 0;
         if (dt > 0.05) dt = 0.05;   // 탭 전환 등으로 프레임이 크게 끊겨도 안전하게
         update(dt);
+        // 💥 파쇄 연출이 끝난 뒤 GAME OVER 패널을 띄웁니다.
+        if (state.mode === 'over' && !state.overShown && performance.now() - overAt >= SHATTER_DURATION * 1000) {
+          state.overShown = true;
+          state.panelAt = performance.now();
+          if (state.pendingOver) showOverlay('over', state.pendingOver);
+        }
         render(ts / 1000);
         requestAnimationFrame(loop);
       }
